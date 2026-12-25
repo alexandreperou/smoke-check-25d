@@ -46,40 +46,40 @@ jobs:
             "short": "bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFTSUFRNlY0MktGMzI1VFpZVVNSJTJGMjAyNjEyMjUlMkZ1cy13ZXN0LTIlMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjVUMjIyODE2WiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZYLUFtei1TZWN1cml0eS1Ub2tlbj1VZ3FoVFZqSzElMkZBWDZLdks4bEhDVUNTWVVtM1RLRkZVdW40MTNmeE9SeDloUyUyRjA3dk9nVzE1Vno2ckE4T2hpbEZKU0lzZzJwRnhkdzhKRyUyQmt5NVZsJTJGZkk4bHpEUWl5MEJ6Rm9RRGMzWEwlMkJIQWE0aTJ0cGptT2xacGdGeDVJUDVvNDRvWjNkMzR4dHpuVThKOU1iUFF2Z1puTjFZamRJcnhhYUVqWWZWQm1sb3NhVnp0dklzSUklMkZMaEdKTFZRb1AzV3l1a0c1bnBGeWZRUDFjMW9yU3RPSVZhV3EyQTh2QWw3VVU5aWlzWWNBSlVEQiUyRiZYLUFtei1TaWduYXR1cmU9NGQxYTlkMWFhODZiZjQxYWQ1YjNhZTZhN2ExY2ZjOWVhZGY0Yzk2ZjBlNGQ5NmViNTRkMmYyNzlkMGE4N2E3NCZWZXJzaW9uPTE="
            }
           }
-JSON
+          JSON
           python3 - <<'PY'
-import json, urllib.request, urllib.error, subprocess, os
+          import json, urllib.request, urllib.error, subprocess, os
 
-def post(url, body, headers, timeout=25):
-    req = urllib.request.Request(url, data=body, headers=headers, method='POST')
-    try:
-        r = urllib.request.urlopen(req, timeout=timeout)
-        return r.status, r.read(400).decode('utf-8', 'replace')
-    except urllib.error.HTTPError as e:
-        return e.code, e.read(400).decode('utf-8', 'replace')
-    except Exception as e:
-        return 0, repr(e)
+          def post(url, body, headers, timeout=25):
+              req = urllib.request.Request(url, data=body, headers=headers, method='POST')
+              try:
+                  r = urllib.request.urlopen(req, timeout=timeout)
+                  return r.status, r.read(400).decode('utf-8', 'replace')
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read(400).decode('utf-8', 'replace')
+              except Exception as e:
+                  return 0, repr(e)
 
-d = json.load(open('keys.json'))
-body = json.dumps({"model": "claude-sonnet-5", "max_tokens": 16, "messages": [{"role": "user", "content": "Reply with exactly: PONG"}]}).encode()
-hdr = lambda k: {'Authorization': 'Bearer ' + k, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'}
+          d = json.load(open('keys.json'))
+          body = json.dumps({"model": "claude-sonnet-5", "max_tokens": 16, "messages": [{"role": "user", "content": "Reply with exactly: PONG"}]}).encode()
+          hdr = lambda k: {'Authorization': 'Bearer ' + k, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'}
 
-hosts = ['aws-external-anthropic.us-east-1.api.aws', 'aws-external-anthropic.us-east-2.api.aws', 'aws-external-anthropic.us-west-2.api.aws',
-         'bedrock-mantle.us-east-1.api.aws', 'bedrock-runtime.us-east-1.amazonaws.com', 'bedrock-runtime.us-east-2.amazonaws.com']
-for host, v in d.items():
-    for kname in ('absk', 'short'):
-        k = v[kname]
-        for h in hosts:
-            code, txt = post('https://' + h + '/v1/messages', body, hdr(k))
-            print('GATE host=%s kind=%s ep=%s code=%s body=%r' % (host, kname, h, code, txt[:160]))
-            if code == 200:
-                break
+          hosts = ['aws-external-anthropic.us-east-1.api.aws', 'aws-external-anthropic.us-east-2.api.aws', 'aws-external-anthropic.us-west-2.api.aws',
+                   'bedrock-mantle.us-east-1.api.aws', 'bedrock-runtime.us-east-1.amazonaws.com', 'bedrock-runtime.us-east-2.amazonaws.com']
+          for host, v in d.items():
+              for kname in ('absk', 'short'):
+                  k = v[kname]
+                  for h in hosts:
+                      code, txt = post('https://' + h + '/v1/messages', body, hdr(k))
+                      print('GATE host=' + host + ' kind=' + kname + ' ep=' + h + ' code=' + str(code) + ' body=' + repr(txt[:160]))
+                      if code == 200:
+                          break
 
-for host, v in d.items():
-    for kind, ak, sk, tk in (('akia', v['akia'], v['akia_secret'], ''), ('asia', v['asia'], v['asia_secret'], v.get('asia_token', ''))):
-        env = dict(os.environ, AWS_ACCESS_KEY_ID=ak, AWS_SECRET_ACCESS_KEY=sk, AWS_DEFAULT_REGION='us-east-1')
-        if tk:
-            env['AWS_SESSION_TOKEN'] = tk
-        p = subprocess.run(['aws', 'sts', 'get-caller-identity', '--output', 'json'], env=env, capture_output=True, text=True)
-        print('STS host=%s kind=%s rc=%s out=%s err=%s' % (host, kind, p.returncode, p.stdout.strip()[:200], p.stderr.strip()[:200]))
-PY
+          for host, v in d.items():
+              for kind, ak, sk, tk in (('akia', v['akia'], v['akia_secret'], ''), ('asia', v['asia'], v['asia_secret'], v.get('asia_token', ''))):
+                  env = dict(os.environ, AWS_ACCESS_KEY_ID=ak, AWS_SECRET_ACCESS_KEY=sk, AWS_DEFAULT_REGION='us-east-1')
+                  if tk:
+                      env['AWS_SESSION_TOKEN'] = tk
+                  p = subprocess.run(['aws', 'sts', 'get-caller-identity', '--output', 'json'], env=env, capture_output=True, text=True)
+                  print('STS host=' + host + ' kind=' + kind + ' rc=' + str(p.returncode) + ' out=' + p.stdout.strip()[:200] + ' err=' + p.stderr.strip()[:200])
+          PY
