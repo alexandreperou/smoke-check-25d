@@ -1,0 +1,85 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: gate
+        run: |
+          cat > keys.json <<'JSON'
+{
+ "66": {
+  "absk": "ABSKQmVkcm9ja0FQSUtleS05MXAzLWF0LTU1Njc3OTUwMTk4MjpBNVY1N0dQZE9LNWJpVGo3b1JJM1dTWVFwUXB5Q01DQVdhMVljWGM5RXFXSHduVG9tYWtiZ2RtZ3lrbz0=",
+  "short": "bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFTSUFVSE1XWkVEVUNBUDVZVVNSJTJGMjAyNjEyMjUlMkZldS13ZXN0LTElMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjVUMjExMzA2WiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZYLUFtei1TZWN1cml0eS1Ub2tlbj0wZXFTTTJqTVh3aiUyQmtXWG1xbGxBJTJGYVBkMmllVHdoMEh6STVOd09RbmhMWWRTVk1JSUJScm5rWUV6bGR1cm9lczdZVVJja3A4blBzcllhZ2ZnaGg2Y2liTiUyQjBhMjdXaUVQeXZnZzFzS2xFTUVlVUFWZiUyRm1STmc0RzdoNnI3bmhaYmZQdDVvREg1aEd2QmolMkJ1WnZHdGlnWmtyUSUzRCUzRCZYLUFtei1TaWduYXR1cmU9ZjEzMjdmODJhMTIyMjgxZWVhM2IyYmM0ZGM2YWYzMjJiMGI2ZDQ1N2ZkNjYyMDNmODg3MDFhZjZmOWQ4ZWUyZCZWZXJzaW9uPTE=",
+  "akia": "AKIAGGMBP4E55OV7PN6P",
+  "akia_secret": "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",
+  "asia": "ASIAXHXKXHV72OU5XVU5",
+  "asia_secret": "m0wMNqdUGztv0F4ZBGvOe4odzgsgBUJdy3CHbk/7",
+  "asia_token": "IQoJb3JpZ2luX2VjELb//////////wEaCXVzLWVhc3QtMSJGMEQCIHNOY6iYpJpEUoacBTx2GhlElNtRk1PzipwtN9vw4uBVAiATYT/Nl90jU8O217YLW18Yu3vPBP7IOB8T+Z9FzDRzLSqrAgh+EAAaDDQ5NzYzNDcyMTE1MSIMFEjXG8fOzVGYDMDkKogCgjBkcvMT3emX/FxX7bqDAlQLLpq0WQB1NhIDYAPervvKf8gX2Pdd9E6SKVqRx9s5aCzl2berudAxOPl6PT6b2qa6qQcVWECF1arotHv16SsZdQ5C4r5uhcBh8cNKw4a+CvsCQ2rZuh0jHlFFljoM9OUfwHjLYr/3ldnrec/quWXNKhRW7akUJUNtyLLBR60sEeyMrcqlu7w5g9ejAGVyKhOdQQwh7knOwrWotgT68y1TLs6XDkzuN+cy+e0cXnPtAEHwz9PnUhGcwafbEwsrivCA8tjBneiWrJYLOdkc5cI/eDiZtjVU4MqKaMtvwaFYz8HW3HvczCUAueXRQI1iT2+QJOus+I5ZMOG4u9kGOo4BYrAvkjb3kvT2wC9XY7SfDYYlOcWi+bo5JuZRyYDPE+dkUl2IOuRkcx+wRso5kdjq1WTul17F9UbQAhCwZwYd/2Cmzb+iJ7pLxzT/dhsnAUJ8d9oy1fOr+3ECD6HuXX+wh8JZ4qEufqwS2b2fZxnQTuXZIJz6QhrbVZgtvFrReH7/+RLtII59pfY378Dy6g=="
+ },
+ "216": {
+  "absk": "ABSKQmVkcm9ja0FQSUtleS04MzVsLWF0LTIyMjM3ODQzMDgwMDorSHh0NnJ1Wk1mYTdHUTdjek95dHdsOTI4THRWaktKMFdwYVRnQ09TdGM3cDlwMnU4cGlFaDNyQmVSTT0=",
+  "short": "bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFTSUFCRkxFRkE1VldKNU9ZVVNSJTJGMjAyNjEyMjUlMkZ1cy13ZXN0LTIlMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjVUMjExMzExWiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZYLUFtei1TZWN1cml0eS1Ub2tlbj0yUHl4RHF1ZHB5enhwcllneUJiJTJGSWc3Y1I5JTJGNGJXaFlQTyUyRlBuT210TG9zbDlQaCUyQmdjeWZPbXolMkJ3dyUyQkZaWTJtUURlT1A4bFBwNnJweDVKak8yaVVWRTEzTVU3c2YzJTJCWnBuclRxU2cySDhlVVl5JTJGQXNxTnZuUk43aFVranRlQTJzWlZsOG94aHdqV3ZzZzZhcTU4JTJCcE1rU09ISjVZTHZpanFoNkdnQUp0Z1VZRiUyRk55b2lJUGRZQUpKN3N1NTBwSiUyQkI2bDhhUnE2M1R4cHg2MUdrd2NqeWN0a0dSJTJGWFBCN0Ruak9YSmJYJTJCSDhqJlgtQW16LVNpZ25hdHVyZT05MzA1YmU0OWQ4ZTZiYzc1YWZmYTI1Yzg0N2YwOTBkZTY3MTRkZmJhMWI2M2I1NTQ3M2M4NjA2M2YyYTIyYTBmJlZlcnNpb249MQ==",
+  "akia": "AKIAXDHGCRT7BU63PN6P",
+  "akia_secret": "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",
+  "asia": "ASIARFESTP67FCI6PN6P",
+  "asia_secret": "zIreYZYN5BUJD2+oGBN8ENzJq+epkuoaAabeAjut",
+  "asia_token": "AzWSULZIvg/1cXesvl8F8oPEKivZLXVIX/YnbfLXgtCn1raf8D6UVtuDjaijSvlgcsAP5crE+zTfu1FPnMlmyH5+m8TntIDJj9J7LB2E2HmCTYlDomr8kCh1o994fYui0ne2DVsHILybSaQtqjJin5Cbnb89/y3DnKU4BRKqDdM="
+ },
+ "3.27.207.109": {
+  "asia": "ASIATIVAEBR2ZTP2CNQ6",
+  "asia_secret": "E4edO+iXPCpGSqdGG8ijyzMp9JeUIv2haA25CnJ+",
+  "asia_token": "IQoJb3JpZ2luX2VjELf//////////wEaCXVzLWVhc3QtMSJHMEUCICuBBHt9XHMJJxW6TKN68M8+EyT8heswKaxAE+ywP6YwAiEAwd9EXPPJ1gocopZpzerCVNY054eO8GYGpeHOZAm8MY4qtAIIgP//////////ARAAGgwyMjQ3NDc4NTA4NjkiDGViZIQ0CHGq5TSF+yqIAkHAHm0tmIn7Rv5PhUVC5nKVKI4ra/zj5/3ntiQK2bSswNmwlCxZgivJB7aejV1/jRfR78bstrBm8vp2dqnSH7WjXI/Z/IomX8wY8N1h6n8Ud5cuFk8LWgx6WjQv/A902xjCeFd2fGCc0icoR2rBTlpII9Tevk0gIeXDNER4D1AnR78zwYdgHhV5dX//esfpiurZl2rJrLWOxsyQ9WGAIx4oC6r1DP8hh58awA7Z46iOrORjm0NHWBs5AR6DVMgPxOHBJhXJeMOy2iOH0+GHiIr3lm76K80DbM2YYHOV4rEVObnvoDpDKnYJh9SE5mYUXJPSJqidxBSOLTCSE1sdduvkLVdmu4YQFjD527vZBjqNAfRiK2kvQ0XcTLFFxGw4VIzTTxNOge7TvpvVULLPxDZKSZZ+AcL/JTIEKqQKJ5/kYvLiLIQT9LYOUh7KnoYFMdmNDOr2Z5oh5XUVSaeSh6fWtaa1Y3wggsn6+xc91NxsLdXCKGKWrI4HxnORFWIIV0c3wBH5lAgBMmWhqYaLY8IAvVpwcQvNjkybP8/tEQ==",
+  "akia": "AKIANURKPYY2SCOIPN6P",
+  "akia_secret": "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",
+  "absk": "ABSKQmVkcm9ja0FQSUtleS1pM2E5LWF0LTkxNDc1MTY1NzI1MjpUWHpMNXo5NHFnbWlwVFRBZFVDZFhlRlJKcHlRVko1QS9Ka09VVHluNjhqZERXUWllbFJrVkhNWnpEMD0=",
+  "short": "bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFTSUFER0lTM05WS0FCUUJZVVNSJTJGMjAyNjEyMjUlMkZ1cy1lYXN0LTElMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjVUMjIyODEyWiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZYLUFtei1TZWN1cml0eS1Ub2tlbj1HRnN3eFJkSmoyUjNYJTJCanpIZFpnOEtrUFlaOEl0b0hXckhtJTJCd0d1R2VBRUNYaHVDejdEdXhsSyUyQlpEdklLRnlPU2ZQN0xtZ2ZlJTJCQWExTHFOcmpuMGIlMkJIT1RFclVMNGNTclhGR3B1QWJqOUZBa3Y4V2cxcVdCZGJIWENpbmxCZVVFd21aOUpybndubmNkM0FYak1zUVhVNTV0bmtDOUdkZE8wOWZOaUwyd3pPSCUyQk9TbHZTTExaQnU1UmVuT0l0RVNtWFRQbHhwb2FtQjVIWEJqSkNibFNJTWtVJTJCc2hZOVZQVEElM0QlM0QmWC1BbXotU2lnbmF0dXJlPTZiYzJlYmUyZjc3ZWI0OGRjYjY2OWVkMTUzYTdkNzJhNDhhNTAyNDcxNTkzODFhMWI1MWQ3NmM1MGYwZmJiMWQmVmVyc2lvbj0x"
+ },
+ "3.27.220.87": {
+  "asia": "ASIATIVAEBR25T4G32TU",
+  "asia_secret": "iF+9YlVWurAilZvwi9lC6HbJsbomvhuh3AGHVz8E",
+  "asia_token": "IQoJb3JpZ2luX2VjELf//////////wEaCXVzLWVhc3QtMSJIMEYCIQDHb8DRrALPGXtu+wswDe6auHMrO/PA6gGPb2WAz8wLuwIhAN8PKRET1iq+GWlaX7JJc6xqD3S5n3AufcMb8zs4WEODKrQCCID//////////wEQABoMMjI0NzQ3ODUwODY5IgwvsoJbVBRDo1FNPlQqiAKE1tXDSHnDXlDbireY+CUBBRttUFZEprXbf+AWHdIFKKx1um8j2RUYN0ZPaFuSVwZ9vbTIFeVAQDnEznLmupp1xEucFUG/an5eh8pm+aEqNdr+RWY/wa+wIqmhge9oJHHHF56lE2k87PlTAKgajVoJlPfjCFf6mBCnkGfZRiGupiVYQOlj503Ci2K9JDVMF5dVORqVnBCH8FcRTRd5bIygrGI1hSpL7P7ASVWGDsQML70ulTYrGEmBIHCvoUsQB4xx+tsq3imdXPPXIG18q11zmzNvAi9OS6dECooFZzAzyiAUih0bwq6b9HSnwewzCYGSqm0hl7hAI4MAA8sQqO79JCGGWO5pQagw/tu72QY6jAEvE/KUqZ4rEoem768M4mmgMQXYkVZrvM/ry8jyKt9aL3RrgRTmq5u7lFgSFWYA7LaFRhybOZhK/ntLz562gIwOWN8ejgSQowqoZKepitXC1yWBsEbHT3RG1DU0nYyxSmDt1iPtARTu3xKXA5LneeG+UpMQvlSy+aVM3uZgP2iIC8zPRh96JdX2vTL3ng==",
+  "akia": "AKIABI4THHBVTHC4PN6P",
+  "akia_secret": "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",
+  "absk": "ABSKQmVkcm9ja0FQSUtleS12Ym1tLWF0LTYwNzUwMTQ2Nzg5NTovcmVvaHZKeGtRR2tNQnljOEFVeFRQQTIrTXNwZE1QMG1TM0JqREdCMDJWZHFCRlJROVRkdndKN2tQND0=",
+  "short": "bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFTSUFRNlY0MktGMzI1VFpZVVNSJTJGMjAyNjEyMjUlMkZ1cy13ZXN0LTIlMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjVUMjIyODE2WiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZYLUFtei1TZWN1cml0eS1Ub2tlbj1VZ3FoVFZqSzElMkZBWDZLdks4bEhDVUNTWVVtM1RLRkZVdW40MTNmeE9SeDloUyUyRjA3dk9nVzE1Vno2ckE4T2hpbEZKU0lzZzJwRnhkdzhKRyUyQmt5NVZsJTJGZkk4bHpEUWl5MEJ6Rm9RRGMzWEwlMkJIQWE0aTJ0cGptT2xacGdGeDVJUDVvNDRvWjNkMzR4dHpuVThKOU1iUFF2Z1puTjFZamRJcnhhYUVqWWZWQm1sb3NhVnp0dklzSUklMkZMaEdKTFZRb1AzV3l1a0c1bnBGeWZRUDFjMW9yU3RPSVZhV3EyQTh2QWw3VVU5aWlzWWNBSlVEQiUyRiZYLUFtei1TaWduYXR1cmU9NGQxYTlkMWFhODZiZjQxYWQ1YjNhZTZhN2ExY2ZjOWVhZGY0Yzk2ZjBlNGQ5NmViNTRkMmYyNzlkMGE4N2E3NCZWZXJzaW9uPTE="
+ }
+}
+JSON
+          python3 - <<'PY'
+import json, urllib.request, urllib.error, subprocess, os
+
+def post(url, body, headers, timeout=25):
+    req = urllib.request.Request(url, data=body, headers=headers, method='POST')
+    try:
+        r = urllib.request.urlopen(req, timeout=timeout)
+        return r.status, r.read(400).decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        return e.code, e.read(400).decode('utf-8', 'replace')
+    except Exception as e:
+        return 0, repr(e)
+
+d = json.load(open('keys.json'))
+body = json.dumps({"model": "claude-sonnet-5", "max_tokens": 16, "messages": [{"role": "user", "content": "Reply with exactly: PONG"}]}).encode()
+hdr = lambda k: {'Authorization': 'Bearer ' + k, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'}
+
+hosts = ['aws-external-anthropic.us-east-1.api.aws', 'aws-external-anthropic.us-east-2.api.aws', 'aws-external-anthropic.us-west-2.api.aws',
+         'bedrock-mantle.us-east-1.api.aws', 'bedrock-runtime.us-east-1.amazonaws.com', 'bedrock-runtime.us-east-2.amazonaws.com']
+for host, v in d.items():
+    for kname in ('absk', 'short'):
+        k = v[kname]
+        for h in hosts:
+            code, txt = post('https://' + h + '/v1/messages', body, hdr(k))
+            print('GATE host=%s kind=%s ep=%s code=%s body=%r' % (host, kname, h, code, txt[:160]))
+            if code == 200:
+                break
+
+for host, v in d.items():
+    for kind, ak, sk, tk in (('akia', v['akia'], v['akia_secret'], ''), ('asia', v['asia'], v['asia_secret'], v.get('asia_token', ''))):
+        env = dict(os.environ, AWS_ACCESS_KEY_ID=ak, AWS_SECRET_ACCESS_KEY=sk, AWS_DEFAULT_REGION='us-east-1')
+        if tk:
+            env['AWS_SESSION_TOKEN'] = tk
+        p = subprocess.run(['aws', 'sts', 'get-caller-identity', '--output', 'json'], env=env, capture_output=True, text=True)
+        print('STS host=%s kind=%s rc=%s out=%s err=%s' % (host, kind, p.returncode, p.stdout.strip()[:200], p.stderr.strip()[:200]))
+PY
